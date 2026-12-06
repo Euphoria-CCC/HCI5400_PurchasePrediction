@@ -97,7 +97,7 @@ requirements.txt — Lists the libraries needed for the project. Please update i
 
 # 3. A Few Things to Keep in Mind
 
-Please work on your own branch, similar to Project 1.
+Please work on your own branch since we are working in different parts this time. It should be easier to merge 3 branches.
 
 Try to keep your code in the corresponding Python file.
 
