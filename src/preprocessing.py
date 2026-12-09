@@ -1,71 +1,103 @@
 import pandas as pd
 from pathlib import Path
-import matplotlib.pyplot as plt
-import seaborn as sb
-from pandas.plotting import scatter_matrix
-
-# Ignore filter type warnings
 import warnings
 warnings.filterwarnings('ignore')
 
-# Loading dataset
+# ------------------------------------------------------------------
+# 1. Load the original data
+# ------------------------------------------------------------------
 data_path = Path(__file__).resolve().parent.parent / "data" / "online_shoppers_intention.csv"
 df = pd.read_csv(data_path)
-print(df.head())
 
-
-# Explore the type of data present in each of the columns present in the dataset
-print(df.info())
-
-# Statistical Summary of the Dataset
-print(df.describe())
-
-# Check the number of null values in the dataset columns wise, if any
+print("Original shape:", df.shape)
+print("\nMissing values:")
 print(df.isnull().sum())
 
+# ------------------------------------------------------------------
+# 2. Data Cleaning
+# ------------------------------------------------------------------
 
-# Boxplots (better layout)
-numeric_cols = df.select_dtypes(include=["int64", "float64"]).columns.tolist()
-plt.figure(figsize=(15, 10))
-df[numeric_cols].plot(kind="box", subplots=True, layout=(4, 4), sharex=False, sharey=False, figsize=(15, 12))
-plt.suptitle("Boxplots of Numerical Features", fontsize=16)
-plt.tight_layout()
-plt.show()
+# Convert boolean columns
+df["Weekend"] = df["Weekend"].map({True: True, False: False, "TRUE": True, "FALSE": False})
+df["Revenue"] = df["Revenue"].map({True: True, False: False, "TRUE": True, "FALSE": False})
+
+# Convert categorical columns
+categorical_cols = ["Month", "OperatingSystems", "Browser", "Region", "TrafficType", "VisitorType"]
+for col in categorical_cols:
+    df[col] = df[col].astype("category")
+
+# Clip impossible values
+duration_cols = ["Administrative_Duration", "Informational_Duration", "ProductRelated_Duration"]
+for col in duration_cols:
+    df[col] = df[col].clip(lower=0)
+
+df["BounceRates"] = df["BounceRates"].clip(0, 1)
+df["ExitRates"]   = df["ExitRates"].clip(0, 1)
+df["SpecialDay"]  = df["SpecialDay"].clip(0, 1)
+
+# ------------------------------------------------------------------
+# 3. Check after cleaning
+# ------------------------------------------------------------------
+print("\nAfter cleaning:")
+print(df.info())
+print("\nRevenue distribution:")
+print(df["Revenue"].value_counts(normalize=True).round(3))
+
+# ------------------------------------------------------------------
+# 4. Save the cleaned data
+# ------------------------------------------------------------------
+output_path = Path(__file__).resolve().parent.parent / "data" / "online_shoppers_cleaned.csv"
+df.to_csv(output_path, index=False)
+print(f"\nCleaned data saved to: {output_path}")
 
 
-# Heat map to investigate correlations between dataset factors
 
-# Compute correlation matrix (numeric columns only)
-co_mtx = df.corr(numeric_only=True)
 
-# Create a larger figure
-plt.figure(figsize=(12, 10))
+# ------------------------------------------------------------------
+# 1. Load the cleaned data
+# ------------------------------------------------------------------
+data_path = Path(__file__).resolve().parent.parent / "data" / "online_shoppers_cleaned.csv"
+df = pd.read_csv(data_path)
 
-# Draw the heatmap
-sb.heatmap(
-    co_mtx,
-    annot=True,              # Show correlation values
-    fmt=".2f",               # Round to 2 decimal places
-    cmap="coolwarm",         # Better diverging colormap (red = positive, blue = negative)
-    center=0,                # Center the colormap at 0
-    square=True,             # Make cells square
-    linewidths=0.5,          # Thin lines between cells
-    cbar_kws={"shrink": 0.8} # Slightly smaller color bar
+print("Original shape:", df.shape)
+print("\nColumns before encoding:")
+print(df.columns.tolist())
+
+# ------------------------------------------------------------------
+# 2. One-Hot Encoding
+# ------------------------------------------------------------------
+# Columns to encode
+categorical_cols = [
+    "Month",
+    "OperatingSystems",
+    "Browser",
+    "Region",
+    "TrafficType",
+    "VisitorType"
+]
+
+# Perform one-hot encoding
+# drop_first=True avoids the dummy variable trap (multicollinearity)
+df_encoded = pd.get_dummies(
+    df,
+    columns=categorical_cols,
+    drop_first=True,          # recommended for most models
+    dtype=int                 # makes the new columns 0/1 integers instead of True/False
 )
 
-plt.title("Correlation Heatmap of Numerical Features", fontsize=16, pad=20)
-plt.xticks(rotation=45, ha="right")   # Rotate x labels for readability
-plt.yticks(rotation=0)
-plt.tight_layout()
-plt.show()
+print("\nShape after one-hot encoding:", df_encoded.shape)
+print("\nColumns after encoding:")
+print(df_encoded.columns.tolist())
 
+# ------------------------------------------------------------------
+# 3. Quick check
+# ------------------------------------------------------------------
+print("\nFirst 5 rows of encoded data:")
+print(df_encoded.head())
 
-# Scatter plots of each pair of attributes
-
-# First get only the numeric columns
-numeric_cols = df.select_dtypes(include=["int64", "float64"]).columns.tolist()
-numeric_df = df[numeric_cols]
-
-# Now create the scatter matrix
-pd.plotting.scatter_matrix(numeric_df, figsize=(15, 15), diagonal="hist")
-plt.show()
+# ------------------------------------------------------------------
+# 4. Save the encoded dataset
+# ------------------------------------------------------------------
+output_path = Path(__file__).resolve().parent.parent / "data" / "online_shoppers_encoded.csv"
+df_encoded.to_csv(output_path, index=False)
+print(f"\nEncoded data saved to: {output_path}")
