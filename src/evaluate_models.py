@@ -12,15 +12,8 @@ from sklearn.metrics import ConfusionMatrixDisplay
 #--------------define function for later use--------------------#
 def evaluate_predictions(model_true, model_prediction, model_name):
 
+    print(f"\nModel: {model_name}\n")
 
-
-
-#--------------for test--------------------#
-#need to be replaced later with step2 results
-
-# model_true = [False, False, False, False, False, False, False, False, True, True]  #real data
-#
-# model_prediction = [False, False, False, False, False, False, False, True, False, True]  #predicted data
 
 # --------------accuracy--------------------#
 
@@ -36,7 +29,7 @@ def evaluate_predictions(model_true, model_prediction, model_name):
 
 #--------------classification report--------------------#
 
-    report_class = classification_report(model_true, model_prediction)
+    report_class = classification_report(model_true, model_prediction, labels=[False, True], zero_division=0) # in case all predictions are fault
 
     print(report_class)
 
@@ -46,7 +39,7 @@ def evaluate_predictions(model_true, model_prediction, model_name):
 
     disp.plot(cmap="Blues", values_format="d")
 
-    plt.title("Confusion Matrix")
+    plt.title(f"Confusion Matrix - {model_name}")
     plt.xlabel("Trained Model's Prediction")
     plt.ylabel("Actual Data")
 
@@ -56,9 +49,17 @@ def evaluate_predictions(model_true, model_prediction, model_name):
     plt.show()
 
 
-#--------------make sure function only works when used or run in this file--------------------#
 
-if __name__ == "__main__":
+#--------------baseline model--------------------#
+def evaluate_baseline(model_true):
+
+    baseline_prediction = [False] * len(model_true)
+
+    evaluate_predictions(model_true,baseline_prediction,"Baseline")
+
+#--------------for test--------------------#
+
+if __name__ == "__main__":   #make sure only works when directly running this file
 
     model_true = [False, False, False, False, False,
            False, False, False, True, True]
@@ -67,3 +68,5 @@ if __name__ == "__main__":
               False, False, True, False, True]
 
     evaluate_predictions(model_true, model_prediction, "Test Model")
+
+    evaluate_baseline(model_true)
