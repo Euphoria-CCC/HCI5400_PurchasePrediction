@@ -19,19 +19,19 @@ def evaluate_predictions(model_true, model_prediction, model_name):
 
     accuracy = accuracy_score(model_true, model_prediction)
 
-    print(accuracy)
+    print(f"Accuracy: {accuracy:.2%}\n")     #use percentage
 
 #--------------confusion matrix--------------------#
 
     matrix_conf = confusion_matrix(model_true, model_prediction, labels=[0, 1])
 
-    print(matrix_conf)
+    print(f"Confusion Matrix:\n{matrix_conf}\n")
 
 #--------------classification report--------------------#
 
-    report_class = classification_report(model_true, model_prediction, labels=[0, 1], zero_division=0) # in case all predictions are fault
+    report_class = classification_report(model_true, model_prediction, labels=[0, 1], zero_division=0, output_dict=True) # in case all predictions are fault; use dictionary for better look
 
-    print(report_class)
+    print(f"Classification:\n{report_class}\n")
 
 #--------------draw confusion matrix--------------------#
 
@@ -48,6 +48,23 @@ def evaluate_predictions(model_true, model_prediction, model_name):
 
     plt.show()
 
+#--------------return results to main for output--------------------#
+    report_dict = classification_report(
+        model_true,
+        model_prediction,
+        labels=[0, 1],
+        zero_division=0,
+        output_dict=True
+    )
+
+
+    return {
+        "Model": model_name,
+        "Accuracy": accuracy,
+        "Precision": report_dict["1"]["precision"],
+        "Recall": report_dict["1"]["recall"],
+        "F1": report_dict["1"]["f1-score"]
+    }
 
 
 #--------------baseline model--------------------#
@@ -55,7 +72,9 @@ def evaluate_baseline(model_true):
 
     baseline_prediction = [0] * len(model_true)
 
-    evaluate_predictions(model_true,baseline_prediction,"Baseline")
+    return (model_true,baseline_prediction,"Baseline")
+
+
 
 #--------------for test--------------------#
 
