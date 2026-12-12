@@ -72,7 +72,7 @@ def evaluate_baseline(model_true):
 
     baseline_prediction = [0] * len(model_true)
 
-    return (model_true,baseline_prediction,"Baseline")
+    return evaluate_predictions(model_true,baseline_prediction,"Baseline")
 
 
 

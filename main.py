@@ -45,7 +45,7 @@ for model_name, model_path in metadata["model_files"].items():
 
 #--------------test a model and save the result into "results" for later output------------------#
 
-    result = (y_test, model_prediction,model_name)  # notice here's result (of A model) not results (of ALL models)
+    result = evaluate_predictions(y_test, model_prediction,model_name)  # notice here's result (of A model) not results (of ALL models)
 
     results.append(result)
 
