@@ -23,13 +23,13 @@ def evaluate_predictions(model_true, model_prediction, model_name):
 
 #--------------confusion matrix--------------------#
 
-    matrix_conf = confusion_matrix(model_true, model_prediction, labels=[False, True])
+    matrix_conf = confusion_matrix(model_true, model_prediction, labels=[0, 1])
 
     print(matrix_conf)
 
 #--------------classification report--------------------#
 
-    report_class = classification_report(model_true, model_prediction, labels=[False, True], zero_division=0) # in case all predictions are fault
+    report_class = classification_report(model_true, model_prediction, labels=[0, 1], zero_division=0) # in case all predictions are fault
 
     print(report_class)
 
@@ -53,7 +53,7 @@ def evaluate_predictions(model_true, model_prediction, model_name):
 #--------------baseline model--------------------#
 def evaluate_baseline(model_true):
 
-    baseline_prediction = [False] * len(model_true)
+    baseline_prediction = [0] * len(model_true)
 
     evaluate_predictions(model_true,baseline_prediction,"Baseline")
 
@@ -61,11 +61,11 @@ def evaluate_baseline(model_true):
 
 if __name__ == "__main__":   #make sure only works when directly running this file
 
-    model_true = [False, False, False, False, False,
-           False, False, False, True, True]
+    model_true = [0, 0, 0, 0, 0,
+           0, 0, 0, 1, 1]
 
-    model_prediction = [False, False, False, False, False,
-              False, False, True, False, True]
+    model_prediction = [0, 0, 0, 0, 0,
+              0, 0, 1, 0, 1]
 
     evaluate_predictions(model_true, model_prediction, "Test Model")
 
