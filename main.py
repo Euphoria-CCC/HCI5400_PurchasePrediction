@@ -72,7 +72,6 @@ for model_name, model_path in metadata["model_files"].items():
     # print(model_prediction)
     # print(model_prediction.shape)
 
-    # ive been thinking of how to write unmaintainable code...
 
 #--------------test a model and save the result into "results" for later output------------------#
 
