@@ -4,6 +4,16 @@
 
 # just do not want to start coding at the very beginning
 
+# include<stdio.h>
+# int main() {
+#     printf("Hello World\n");
+#     return 0;
+# }
+
+# wait, wrong language
+# writing in Python is against my personal beliefs
+# anyway...
+
 #--------------import needed libraries--------------------#
 
 import matplotlib.pyplot as plt
@@ -18,6 +28,7 @@ from sklearn.metrics import ConfusionMatrixDisplay
 
 
 #--------------set a path for savings--------------------#
+
 FIGURE_DIR = Path(__file__).resolve().parent.parent / "outputs" / "confusion_matrices"
 
 FIGURE_DIR.mkdir(parents=True, exist_ok=True)    #create the directory
@@ -28,6 +39,7 @@ OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 #--------------define function for later use--------------------#
+
 def evaluate_predictions(model_true, model_prediction, model_name):
 
     print(f"\nModel: {model_name}\n")
@@ -88,6 +100,7 @@ def evaluate_predictions(model_true, model_prediction, model_name):
 
 
 #--------------baseline model--------------------#
+
 def evaluate_baseline(model_true):
 
     baseline_prediction = [0] * len(model_true)

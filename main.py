@@ -4,6 +4,7 @@
 
 
 #--------------import lib------------------#
+
 import pandas as pd    # im sad pandas does not mean pandas
 import joblib   # to load the models
 import json   #read models' name and path
@@ -23,10 +24,12 @@ results = []
 
 
 #--------------set path------------------#
+
 ROOT = Path(__file__).resolve().parent
 OUTPUT = ROOT / "outputs"
 
 # #--------------run data processing and model training when needed------------------#
+
 # subprocess.run(
 #     [sys.executable, str(ROOT / "src" / "preprocessing.py")],  # use currently using interpreter to avoid potential error
 #     check=True
@@ -39,6 +42,7 @@ OUTPUT = ROOT / "outputs"
 
 
 #--------------read and save data into variables------------------#
+
 X_test = pd.read_csv(OUTPUT / "X_test.csv")
 y_test = pd.read_csv(OUTPUT / "y_test.csv")["Revenue"]
 
@@ -48,21 +52,27 @@ y_test = pd.read_csv(OUTPUT / "y_test.csv")["Revenue"]
 # print(y_test.value_counts())
 
 #--------------read teammate's json file for later loop------------------#
+
 with open(OUTPUT / "model_metadata.json", "r") as file:   #close after reading-only
     metadata = json.load(file)      #transfer json into a dictionary for later loop
 
 #--------------use for loop to process all models------------------#
+
 for model_name, model_path in metadata["model_files"].items():
 
 #--------------load models------------------#
+
     model = joblib.load(OUTPUT / model_path)
 
 #--------------run a model------------------#
+
     model_prediction = model.predict(X_test)
 
     # below for check
     # print(model_prediction)
     # print(model_prediction.shape)
+
+    # ive been thinking of how to write unmaintainable code...
 
 #--------------test a model and save the result into "results" for later output------------------#
 
@@ -72,11 +82,13 @@ for model_name, model_path in metadata["model_files"].items():
 
 
 #--------------test baseline(all false/0) and save------------------#
+
 baseline_result = evaluate_baseline(y_test)
 results.append(baseline_result)
 
 
 #--------------transfer results into a DF for later saving------------------#
+
 results_df = pd.DataFrame(results)
 
 results_df = results_df.sort_values(
@@ -87,12 +99,14 @@ results_df = results_df.sort_values(
 print(f"\nResults report: \n\n{results_df.to_string(index=False)}")     #do not print index, ugly
 
 #--------------save results into a csv------------------#
+
 results_df.to_csv(
     OUTPUT / "test_evaluation_results.csv",
     index=False
 )
 
 #--------------draw a comparing figure (without judgment and prejudice)------------------#
+
 results_df.plot(
     x="Model",
     y=["Accuracy", "Precision", "Recall", "F1"],
