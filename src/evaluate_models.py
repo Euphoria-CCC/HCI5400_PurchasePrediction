@@ -2,11 +2,23 @@
 
 import matplotlib.pyplot as plt
 import numpy as np
+from pathlib import Path
 
 from sklearn.metrics import classification_report
 from sklearn.metrics import confusion_matrix
 from sklearn.metrics import accuracy_score
 from sklearn.metrics import ConfusionMatrixDisplay
+
+
+
+#--------------set a path for savings--------------------#
+FIGURE_DIR = Path(__file__).resolve().parent.parent / "outputs" / "confusion_matrices"
+
+FIGURE_DIR.mkdir(parents=True, exist_ok=True)    #create the directory
+
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "outputs" / "classification_reports"
+
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
 
 #--------------define function for later use--------------------#
@@ -25,13 +37,18 @@ def evaluate_predictions(model_true, model_prediction, model_name):
 
     matrix_conf = confusion_matrix(model_true, model_prediction, labels=[0, 1])
 
-    print(f"Confusion Matrix:\n{matrix_conf}\n")
+#    print(f"Confusion Matrix:\n{matrix_conf}\n")
 
 #--------------classification report--------------------#
 
     report_class = classification_report(model_true, model_prediction, labels=[0, 1], zero_division=0, output_dict=True) # in case all predictions are fault; use dictionary for better look
 
-    print(f"Classification:\n{report_class}\n")
+    report_text = classification_report(model_true, model_prediction, labels=[0, 1], target_names=["Not Purchased", "Purchased"], zero_division=0)  #clarify the labels
+
+#    print(f"Classification:\n{report_class}\n")
+
+    with open(OUTPUT_DIR / f"{model_name}_report.txt", "w") as file:
+        file.write(report_text)
 
 #--------------draw confusion matrix--------------------#
 
@@ -46,24 +63,19 @@ def evaluate_predictions(model_true, model_prediction, model_name):
 
     plt.tight_layout()
 
+    plt.savefig(FIGURE_DIR / f"{model_name}.png",dpi=300)  #save figures
+
     plt.show()
+    plt.close()     #close figures everytime
 
 #--------------return results to main for output--------------------#
-    report_dict = classification_report(
-        model_true,
-        model_prediction,
-        labels=[0, 1],
-        zero_division=0,
-        output_dict=True
-    )
-
 
     return {
         "Model": model_name,
         "Accuracy": accuracy,
-        "Precision": report_dict["1"]["precision"],
-        "Recall": report_dict["1"]["recall"],
-        "F1": report_dict["1"]["f1-score"]
+        "Precision": report_class["1"]["precision"],
+        "Recall": report_class["1"]["recall"],
+        "F1": report_class["1"]["f1-score"]
     }
 
 
