@@ -142,8 +142,6 @@ Not really good at writing long documents, sorry, I should practice more.
 
 Actually I also forgot to type the periods...
 
-Other parts is 
-
 # Dataset
 
 UCI Online Shoppers Purchasing Intention Dataset
