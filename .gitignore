@@ -12,17 +12,14 @@ __pycache__/
 # JetBrains IDE settings
 .idea/
 
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
-
 # Operating system files
 .DS_Store
 Thumbs.db
 
-# Generated models and outputs
-outputs/
-*.joblib
-*.pkl
+## Generated models and outputs
+#outputs/
+#*.joblib
+#*.pkl
 
 # Environment variables
 .env

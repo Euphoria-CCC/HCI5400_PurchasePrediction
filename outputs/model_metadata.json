@@ -1,0 +1,41 @@
+{
+    "target_column": "Revenue",
+    "target_mapping": {
+        "False": 0,
+        "True": 1
+    },
+    "random_state": 42,
+    "test_size": 0.2,
+    "cv_folds": 5,
+    "selection_metric": "F1",
+    "best_model": "Gradient Boosting",
+    "best_cv_f1": 0.6575958082953505,
+    "test_samples": 2466,
+    "features": [
+        "Administrative",
+        "Administrative_Duration",
+        "Informational",
+        "Informational_Duration",
+        "ProductRelated",
+        "ProductRelated_Duration",
+        "BounceRates",
+        "ExitRates",
+        "PageValues",
+        "SpecialDay",
+        "Month",
+        "OperatingSystems",
+        "Browser",
+        "Region",
+        "TrafficType",
+        "VisitorType",
+        "Weekend"
+    ],
+    "model_files": {
+        "Logistic Regression": "models/logistic_regression.joblib",
+        "Decision Tree": "models/decision_tree.joblib",
+        "Random Forest": "models/random_forest.joblib",
+        "Gradient Boosting": "models/gradient_boosting.joblib",
+        "K-Nearest Neighbors": "models/k_nearest_neighbors.joblib",
+        "Support Vector Machine": "models/support_vector_machine.joblib"
+    }
+}

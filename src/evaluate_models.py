@@ -90,14 +90,14 @@ def evaluate_baseline(model_true):
 
 #--------------for test--------------------#
 
-if __name__ == "__main__":   #make sure only works when directly running this file
-
-    model_true = [0, 0, 0, 0, 0,
-           0, 0, 0, 1, 1]
-
-    model_prediction = [0, 0, 0, 0, 0,
-              0, 0, 1, 0, 1]
-
-    evaluate_predictions(model_true, model_prediction, "Test Model")
-
-    evaluate_baseline(model_true)
+# if __name__ == "__main__":   #make sure only works when directly running this file
+#
+#     model_true = [0, 0, 0, 0, 0,
+#            0, 0, 0, 1, 1]
+#
+#     model_prediction = [0, 0, 0, 0, 0,
+#               0, 0, 1, 0, 1]
+#
+#     evaluate_predictions(model_true, model_prediction, "Test Model")
+#
+#     evaluate_baseline(model_true)
