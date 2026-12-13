@@ -12,6 +12,9 @@ __pycache__/
 # JetBrains IDE settings
 .idea/
 
+# Hey, i'm wondering who will even read this
+# But some THINGS are better left untracked :(
+
 # Operating system files
 .DS_Store
 Thumbs.db

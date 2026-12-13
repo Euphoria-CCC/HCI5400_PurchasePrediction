@@ -1,3 +1,14 @@
+# Preface
+
+This file is actually a before-guidance for my teammates, but feel free to read if you'd like
+
+But I suggest reading section 2, 4 and 5 though maybe only section 2 is truly helpful (for review)
+
+There may be some minor differences since I created some new directories to save the results
+
+Enjoy!
+
+
 # HCI5400_PurchasePrediction
 
 # 1. Before You Start
@@ -58,6 +69,7 @@ python -c "import numpy, pandas, matplotlib, seaborn, sklearn, streamlit, joblib
 
 # 2. File Structure
 
+```
 HCI5400_PurchasePrediction/
 ├── data/
 │   └── online_shoppers_intention.csv
@@ -72,6 +84,7 @@ HCI5400_PurchasePrediction/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+```
 
 data/ — I've already included the original dataset, so you don't need to download it separately.
 
@@ -114,6 +127,22 @@ Any scaling or other preprocessing that learns from the data should be fitted on
 Please keep track of any external resources or AI tools you use, since we need to mention them in our final writeup.
 
 Feel free to update this README if anything changes or if you find something that might help the rest of us.
+
+# 4. An Unanswered Research Question
+
+I'm wondering how many people will actually read the README.
+
+Usually I do not, maybe it's a bad habit.
+
+# 5. GenAI-used Disclosure
+
+I wrote the notices in my own words and asked ChatGPT to summary them into the paragraphs above except section 4.
+
+Not really good at writing long documents, sorry, I should practice more.
+
+Actually I also forgot to type the periods...
+
+Other parts is 
 
 # Dataset
 

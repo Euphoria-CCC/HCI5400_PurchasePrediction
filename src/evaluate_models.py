@@ -1,7 +1,13 @@
-# import needed libraries
+# if it's Eliot reading, please ignore this
+# if it's Adam or whoever else reading, please check our random seed
+# nobody noticed the reference, so here we are :(
+
+# just do not want to start coding at the very beginning
+
+#--------------import needed libraries--------------------#
 
 import matplotlib.pyplot as plt
-import numpy as np
+import numpy as np     # not going to delete it, what if it becomes useful later?
 from pathlib import Path
 
 from sklearn.metrics import classification_report
@@ -60,6 +66,8 @@ def evaluate_predictions(model_true, model_prediction, model_name):
     plt.xlabel("Trained Model's Prediction")
     plt.ylabel("Actual Data")
 
+# To whoever read this: Remember, the MATRIX is everywhere, it is all around us.
+# Fear the old Matrix.
 
     plt.tight_layout()
 
