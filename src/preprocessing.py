@@ -59,10 +59,15 @@ print(df["Revenue"].value_counts(normalize=True).round(3))
 # Select only numeric columns
 numeric_df = df.select_dtypes(include=["int64", "float64"])
 
+# Path to save the graphs to the outputs folder
+output_dir = Path(__file__).resolve().parent.parent / "outputs"
+output_dir.mkdir(exist_ok=True)
+
 # 3.1 Histograms
 numeric_df.hist(bins=20, figsize=(15, 12))
 plt.suptitle("Histograms of Numerical Features", fontsize=16)
 plt.tight_layout()
+plt.savefig(output_dir / "01_histograms.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # 3.2 Boxplots
@@ -70,12 +75,14 @@ numeric_df.plot(kind="box", subplots=True, layout=(4, 4),
                 sharex=False, sharey=False, figsize=(15, 12))
 plt.suptitle("Boxplots of Numerical Features", fontsize=16)
 plt.tight_layout()
+plt.savefig(output_dir / "02_boxplots.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # 3.3 Scatter Matrix
 pd.plotting.scatter_matrix(numeric_df, figsize=(15, 15), diagonal="hist")
 plt.suptitle("Scatter Matrix of Numerical Features", fontsize=16)
 plt.tight_layout()
+plt.savefig(output_dir / "03_scatter_matrix.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # 3.4 Correlation Heatmap
@@ -94,16 +101,7 @@ sb.heatmap(
 plt.title("Correlation Heatmap of Numerical Features", fontsize=16, pad=20)
 plt.xticks(rotation=45, ha="right")
 plt.tight_layout()
-
-# Save the heatmap
-plt.savefig("correlation_heatmap.png", dpi=300, bbox_inches="tight")
-plt.show()
-
-# 3.5 Target distribution
-plt.figure(figsize=(6, 4))
-sb.countplot(x="Revenue", data=df)
-plt.title("Target Variable: Revenue")
-plt.tight_layout()
+plt.savefig(output_dir / "04_correlation_heatmap.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # ------------------------------------------------------------------
