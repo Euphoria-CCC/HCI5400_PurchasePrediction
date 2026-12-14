@@ -65,7 +65,7 @@ You can check the installed libraries under Python Interpreter in Settings.
 
 To make sure everything works, run:
 
-python -c "import numpy, pandas, matplotlib, seaborn, sklearn, streamlit, joblib; print('All imports successful!')"
+python -c "import numpy, pandas, matplotlib, seaborn, sklearn, joblib; print('All imports successful!')"
 
 # 2. File Structure
 
@@ -80,7 +80,6 @@ HCI5400_PurchasePrediction/
 │   └── evaluate_models.py
 ├── outputs/
 ├── main.py
-├── app.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -99,8 +98,6 @@ train_models.py — Training/testing split, model training, and cross-validation
 evaluate_models.py — Model evaluation, performance comparison, and visualizations.
 
 main.py — Where we will eventually connect everything and run the entire project.
-
-app.py — Optional interactive interface for extra credit.
 
 outputs/ — Where we can save generated figures, results, and trained models. This folder can be created when needed.
 
